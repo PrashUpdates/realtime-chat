@@ -58,7 +58,7 @@ export default function RoomList({
                   }`}
                 >
                   <Hash className="w-4 h-4 shrink-0 text-slate-400" />
-                  <span className="truncate">{room.displayName}</span>
+                  <span className="truncate">{room.Name}</span>
                 </button>
               );
             })}

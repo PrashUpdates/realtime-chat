@@ -1,17 +1,17 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, LogIn, Chrome } from 'lucide-react';
+import { Mail, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function LoginForm({ onSwitchToSignup }) {
   const { signInWithPassword, signInWithGoogle } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
+  const [ email, setEmail ] = useState('');
+  const [ password, setPassword ] = useState('');
+  const [ errorMsg, setErrorMsg ] = useState('');
+  const [ submitting, setSubmitting ] = useState(false);
+  const [ googleLoading, setGoogleLoading ] = useState(false);
 
   async function handleEmailLogin(e) {
     e.preventDefault();
@@ -116,7 +116,7 @@ export default function LoginForm({ onSwitchToSignup }) {
         disabled={submitting || googleLoading}
         className="w-full flex items-center justify-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-100 transition"
       >
-        <Chrome className="w-4 h-4" />
+
         {googleLoading ? 'Redirecting to Google...' : 'Continue with Google'}
       </button>
 

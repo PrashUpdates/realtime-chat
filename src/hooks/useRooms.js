@@ -19,7 +19,7 @@ export function useRooms() {
     setError(null);
 
     const { data: roomsData, error: roomsError } = await supabase
-      .from('rooms')
+      .from('rooms', { schema: 'public' })
       .select('id, name, is_direct, created_by, created_at')
       .order('created_at', { ascending: true });
 
@@ -29,13 +29,18 @@ export function useRooms() {
       return;
     }
 
+    const roomIds = (roomsData || []).map((r) => r.id);
+    if (roomIds.length === 0) {
+      setRooms([]);
+      setLoading(false);
+      return;
+    }
+
+    // Fix: 'rooms' के बजाय 'room_members' टेबल से मेंबर्स लाएँ
     const { data: membersData, error: membersError } = await supabase
-      .from('room_members')
+      .from('room_members', { schema: 'public' })
       .select('room_id, user_id, role, last_read_at')
-      .in(
-        'room_id',
-        (roomsData || []).map((r) => r.id)
-      );
+      .in('room_id', roomIds);
 
     if (membersError) {
       setError(membersError.message);
@@ -115,6 +120,17 @@ export function useRooms() {
 
     if (memberError) throw memberError;
 
+    // तुरंत लोकल स्टेट अपडेट करें और फिर डेटाबेस से सिंक करें
+    setRooms((prev) => [
+      ...prev,
+      {
+        ...room,
+        displayName: room.name || 'Untitled Channel',
+        otherUser: null,
+        members: [{ room_id: room.id, user_id: user.id, role: 'admin', profile: null }],
+      },
+    ]);
+
     await fetchRooms();
     return room;
   }
@@ -154,6 +170,19 @@ export function useRooms() {
     ]);
 
     if (membersError) throw membersError;
+
+    setRooms((prev) => [
+      ...prev,
+      {
+        ...room,
+        displayName: 'Direct Message',
+        otherUser: null,
+        members: [
+          { room_id: room.id, user_id: user.id, role: 'member', profile: null },
+          { room_id: room.id, user_id: targetUserId, role: 'member', profile: null },
+        ],
+      },
+    ]);
 
     await fetchRooms();
     return room;
