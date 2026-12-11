@@ -405,7 +405,7 @@ export default function ChatPage() {
   );
 
   return (
-    <div className="flex hdvh w-screen overflow-hidden bg-[#060913] text-slate-100 antialiased">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#060913] text-slate-100 antialiased">
       {/* Far-Left Workspace Navigation Rail */}
       {navigationRail}
 
